@@ -589,6 +589,48 @@
                 max-height: 300px;
             }
         }
+    
+        /* ── World Tour List ── */
+        .tour-tools { display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; margin:1.5rem 0 1rem; }
+        .tour-tools input {
+            flex:1; min-width:200px; padding:12px 20px; border-radius:50px;
+            border:1px solid #f0d9c6; background:#fff; font:inherit; color:#2e2a28; outline:none;
+        }
+        .tour-tools input:focus { border-color:#e7b99e; box-shadow:0 0 0 3px rgba(231,185,158,.35); }
+        .tour-chip {
+            background:#f6ede5; border:1px solid #f0d9c6; color:#7a4a2e; font:inherit; font-weight:600;
+            font-size:.9rem; padding:10px 18px; border-radius:50px; cursor:pointer; transition:.2s;
+        }
+        .tour-chip:hover { background:#e7b99e; }
+        .tour-progress { margin:.5rem 0 1.5rem; font-size:.95rem; color:#7a4a2e; }
+        .tour-bar { height:10px; background:#f0e5db; border-radius:10px; overflow:hidden; margin-top:.5rem; }
+        .tour-bar span { display:block; height:100%; width:0; background:#e7b99e; border-radius:10px; transition:width .4s ease; }
+        .tour-list { list-style:none; display:grid; gap:.8rem; }
+        .tour-item { background:#fff8f2; border:1px solid #f5e2d2; border-radius:1.6rem; overflow:hidden; transition:.2s; }
+        .tour-item:hover { box-shadow:0 8px 18px rgba(0,0,0,.06); }
+        .tour-head {
+            width:100%; display:flex; align-items:center; gap:14px; padding:1rem 1.3rem;
+            background:none; border:none; font:inherit; color:inherit; cursor:pointer; text-align:left;
+        }
+        .tour-no { font-weight:700; color:#c28a64; min-width:2ch; }
+        .tour-flag { font-size:1.6rem; }
+        .tour-name { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:600; color:#5a3e2c; flex:1; }
+        .tour-arrow { color:#c28a64; transition:transform .25s; }
+        .tour-item.open .tour-arrow { transform:rotate(180deg); }
+        .tour-body { display:none; padding:0 1.4rem 1.3rem; }
+        .tour-item.open .tour-body { display:block; }
+        .tour-story { font-size:1rem; line-height:1.6; color:#4c3b2e; border-top:1px dashed #f0e0d0; padding-top:.9rem; }
+        .tour-reel {
+            display:inline-block; margin-top:.9rem; padding:8px 18px; border-radius:50px; text-decoration:none;
+            background:#e7b99e; color:#2e2a28; font-weight:600; font-size:.9rem; transition:.2s;
+        }
+        .tour-reel:hover { background:#d49c7a; }
+        .tour-item.secret.open { animation: tourShake .45s; }
+        @keyframes tourShake {
+            0%,100% { transform:translateX(0); } 20% { transform:translateX(-6px); }
+            40% { transform:translateX(6px); } 60% { transform:translateX(-4px); } 80% { transform:translateX(4px); }
+        }
+        .tour-empty { text-align:center; padding:1.5rem; color:#7a4a2e; }
     </style>
 </head>
 <body>
@@ -812,6 +854,27 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ─── WORLD TOUR LIST ─── -->
+    <section id="worldTour">
+        <div class="container">
+            <h2>🌍 Our World Tour List</h2>
+            <p style="margin-bottom: 1rem; font-size: 1.05rem;">
+                We wrote this list together, one country at a time. Every place has a little story, a joke, or a reel behind it. Tap a country to open it. 🧳
+            </p>
+            <div class="tour-tools">
+                <input type="search" id="tourSearch" placeholder="Search a country…" autocomplete="off" />
+                <button class="tour-chip" id="tourSort">Sort: our order</button>
+                <button class="tour-chip" id="tourRandom">🎲 Surprise me</button>
+            </div>
+            <div class="tour-progress">
+                <span id="tourCount">0 of 0 stories opened</span>
+                <div class="tour-bar"><span id="tourBar"></span></div>
+            </div>
+            <ul class="tour-list" id="tourList"></ul>
+            <p class="tour-empty" id="tourEmpty" hidden>No country found. Maybe we haven't dreamed of it yet 😌</p>
         </div>
     </section>
 
@@ -1130,6 +1193,132 @@
                 document.getElementById('beginning').scrollIntoView({ behavior: 'smooth' });
             }, 350);
         });
+
+        // ── World Tour List ──
+        // CSE idea 1: DATA is separate from the UI. The list is an array of objects.
+        // To add or edit a place, only change this array (the page redraws itself).
+        const tourPlaces = [
+            { id: 1,  name: "Maldives",    flag: "🇲🇻", story: "", reel: "" },
+            { id: 2,  name: "UAE",         flag: "🇦🇪", story: "", reel: "" },
+            { id: 3,  name: "Switzerland", flag: "🇨🇭", story: "", reel: "" },
+            { id: 4,  name: "Norway",      flag: "🇳🇴", story: "", reel: "" },
+            { id: 5,  name: "Canada",      flag: "🇨🇦", story: "", reel: "" },
+            { id: 6,  name: "London",      flag: "🇬🇧", story: "", reel: "" },
+            { id: 7,  name: "Japan",       flag: "🇯🇵", story: "", reel: "" },
+            { id: 8,  name: "China",       flag: "🇨🇳", story: "", reel: "" },
+            { id: 9,  name: "Turkey",      flag: "🇹🇷", story: "", reel: "" },
+            { id: 10, name: "South Korea", flag: "🇰🇷", story: "", reel: "" },
+            { id: 11, name: "USA",         flag: "🇺🇸", story: "", reel: "" },
+            { id: 12, name: "Vietnam",     flag: "🇻🇳", story: "", reel: "" },
+            { id: 13, name: "Cambodia",    flag: "🇰🇭", story: "", reel: "" },
+            { id: 14, name: "Singapore",   flag: "🇸🇬", story: "", reel: "" },
+            { id: 15, name: "Malaysia",    flag: "🇲🇾", story: "", reel: "" },
+            { id: 16, name: "Thailand",    flag: "🇹🇭", story: "", reel: "" },
+            { id: 17, name: "Pakistan",    flag: "🇵🇰", story: "", reel: "" },
+            { id: 18, name: "Nepal",       flag: "🇳🇵", story: "", reel: "" },
+            { id: 19, name: "India",       flag: "🇮🇳", story: "", reel: "" },
+            { id: 20, name: "Russia",      flag: "🇷🇺", story: "", reel: "" },
+            { id: 21, name: "Africa",      flag: "🌍",  story: "", reel: "" },
+            { id: 22, name: "Indonesia",   flag: "🇮🇩", story: "", reel: "" },
+            { id: 23, name: "Paris",       flag: "🇫🇷", story: "", reel: "" },
+            { id: 24, name: "Slovenia",    flag: "🇸🇮", story: "", reel: "" },
+            { id: 25, name: "Argentina",   flag: "🇦🇷", story: "", reel: "" },
+            { id: 26, name: "Brazil",      flag: "🇧🇷", story: "", reel: "" },
+            { id: 27, name: "Mongolia",    flag: "🇲🇳", secret: true,
+              story: "I added this to the list, but I'm NOT telling you why. 😤" }
+        ];
+        const tourFallback = "This story is waiting for us to tell it in person 🤫";
+
+        // CSE idea 2: a HASH MAP (Map) gives O(1) lookup by id, no loop needed.
+        const tourById = new Map(tourPlaces.map(p => [p.id, p]));
+
+        // CSE idea 3: a SET stores unique items. Opening the same card twice never counts twice.
+        const tourOpened = new Set();
+
+        const tourListEl = document.getElementById('tourList');
+        const tourSearchEl = document.getElementById('tourSearch');
+        const tourEmptyEl = document.getElementById('tourEmpty');
+        let tourSortAZ = false;
+
+        function tourEscape(str) {          // never insert raw text into HTML
+            const d = document.createElement('div');
+            d.textContent = str;
+            return d.innerHTML;
+        }
+
+        function renderTour() {
+            const q = tourSearchEl.value.trim().toLowerCase();
+
+            // CSE idea 4: LINEAR SEARCH / FILTER, O(n). Keep a place if its name contains the query.
+            let shown = tourPlaces.filter(p => p.name.toLowerCase().includes(q));
+
+            // CSE idea 5: SORTING with a comparator function. Default order is the original list order.
+            shown = [...shown].sort(tourSortAZ
+                ? (a, b) => a.name.localeCompare(b.name)
+                : (a, b) => a.id - b.id);
+
+            tourListEl.innerHTML = shown.map(p => `
+                <li class="tour-item ${p.secret ? 'secret' : ''} ${tourOpened.has(p.id) ? 'open' : ''}" data-id="${p.id}">
+                    <button class="tour-head" aria-expanded="${tourOpened.has(p.id)}">
+                        <span class="tour-no">${p.id}.</span>
+                        <span class="tour-flag">${p.flag}</span>
+                        <span class="tour-name">${tourEscape(p.name)}</span>
+                        <i class="fas fa-chevron-down tour-arrow"></i>
+                    </button>
+                    <div class="tour-body">
+                        <div class="tour-story">${tourEscape(p.story || tourFallback)}</div>
+                        ${p.reel ? `<a class="tour-reel" href="${tourEscape(p.reel)}" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Watch the reel</a>` : ''}
+                    </div>
+                </li>`).join('');
+
+            tourEmptyEl.hidden = shown.length > 0;
+            updateTourProgress();
+        }
+
+        function updateTourProgress() {
+            document.getElementById('tourCount').textContent =
+                `${tourOpened.size} of ${tourPlaces.length} stories opened`;
+            document.getElementById('tourBar').style.width =
+                (tourOpened.size / tourPlaces.length * 100) + '%';
+        }
+
+        function toggleTourItem(id, forceOpen) {
+            const item = tourListEl.querySelector(`[data-id="${id}"]`);
+            if (!item) return;
+            const willOpen = forceOpen || !item.classList.contains('open');
+            item.classList.toggle('open', willOpen);
+            item.querySelector('.tour-head').setAttribute('aria-expanded', willOpen);
+            if (willOpen) tourOpened.add(id);     // Set.add ignores duplicates
+            updateTourProgress();
+        }
+
+        // CSE idea 6: EVENT DELEGATION. One listener on the parent handles all 27 buttons,
+        // because clicks "bubble up" the DOM tree from child to parent.
+        tourListEl.addEventListener('click', function(e) {
+            const item = e.target.closest('.tour-item');
+            if (!item) return;
+            const place = tourById.get(Number(item.dataset.id));   // O(1) lookup in the Map
+            toggleTourItem(place.id);
+        });
+
+        tourSearchEl.addEventListener('input', renderTour);
+
+        document.getElementById('tourSort').addEventListener('click', function() {
+            tourSortAZ = !tourSortAZ;
+            this.textContent = tourSortAZ ? 'Sort: A to Z' : 'Sort: our order';
+            renderTour();
+        });
+
+        // CSE idea 7: RANDOM numbers (pseudo-random). Pick a random index from 0 to n-1.
+        document.getElementById('tourRandom').addEventListener('click', function() {
+            tourSearchEl.value = '';
+            renderTour();
+            const pick = tourPlaces[Math.floor(Math.random() * tourPlaces.length)];
+            toggleTourItem(pick.id, true);
+            tourListEl.querySelector(`[data-id="${pick.id}"]`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        renderTour();
 
         // ── Music Player ──
         const audio = new Audio('./audio/Ed Sheeran - Photograph (Lyrics) - 7clouds.mp3');
