@@ -1200,7 +1200,7 @@
         const tourPlaces = [
             { id: 1,  name: "Maldives",    flag: "🇲🇻", story: "", reel: "" },
             { id: 2,  name: "UAE",         flag: "🇦🇪", story: "", reel: "" },
-            { id: 3,  name: "Switzerland", flag: "🇨🇭", story: "", reel: "" },
+            { id: 3,  name: "Switzerland", flag: "🇨🇭", story: "Train diye Italy hoye Switzerland jawar kotha. Tai Italy list a add kori nai. Add kore dibo naki?", reel: ["https://www.instagram.com/reel/DTvE9Y9EcRH/?knvt=OXN2bDVhcDZ5bnBn", "https://www.instagram.com/reel/DOqChcdDM-r/?evlk=MXQ2ODF1d3d6cG1jdA=="] },
             { id: 4,  name: "Norway",      flag: "🇳🇴", story: "", reel: "" },
             { id: 5,  name: "Canada",      flag: "🇨🇦", story: "", reel: "" },
             { id: 6,  name: "London",      flag: "🇬🇧", story: "", reel: "" },
@@ -1227,6 +1227,11 @@
             { id: 27, name: "Mongolia",    flag: "🇲🇳", secret: true,
               story: "I added this to the list, but I'm NOT telling you why. 😤" }
         ];
+        // A place can have one reel ("reel") or many ("reels": [...]). Both work.
+        // CSE idea: an ARRAY holds many values under one name, and .map() visits each one.
+        function tourReels(p) {
+            return [p.reel, p.reels].flat().filter(Boolean);
+        }
         const tourFallback = "This story is waiting for us to tell it in person 🤫";
 
         // CSE idea 2: a HASH MAP (Map) gives O(1) lookup by id, no loop needed.
@@ -1267,7 +1272,7 @@
                     </button>
                     <div class="tour-body">
                         <div class="tour-story">${tourEscape(p.story || tourFallback)}</div>
-                        ${p.reel ? `<a class="tour-reel" href="${tourEscape(p.reel)}" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Watch the reel</a>` : ''}
+                        ${tourReels(p).map((url, i, all) => `<a class="tour-reel" href="${tourEscape(url)}" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> ${all.length > 1 ? 'Reel ' + (i + 1) : 'Watch the reel'}</a>`).join(' ')}
                     </div>
                 </li>`).join('');
 
