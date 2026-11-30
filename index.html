@@ -862,7 +862,9 @@
         <div class="container">
             <h2>🌍 Our World Tour List</h2>
             <p style="margin-bottom: 1rem; font-size: 1.05rem;">
-                We wrote this list together, one country at a time. Every place has a little story, a joke, or a reel behind it. Tap a country to open it. 🧳
+                IK you don't care. You probably would never open this link again, but I thought I should add the list to the website too. I snapped the list to you once and 
+                you ignored it! <br>
+                Anyways, we wrote this list together, one country at a time. Every place has a little story, a joke, or a reel behind it. Tap a country to open it. 🧳
             </p>
             <div class="tour-tools">
                 <input type="search" id="tourSearch" placeholder="Search a country…" autocomplete="off" />
@@ -1198,17 +1200,17 @@
         // CSE idea 1: DATA is separate from the UI. The list is an array of objects.
         // To add or edit a place, only change this array (the page redraws itself).
         const tourPlaces = [
-            { id: 1,  name: "Maldives",    flag: "🇲🇻", story: "", reel: "" },
-            { id: 2,  name: "UAE",         flag: "🇦🇪", story: "", reel: "" },
-            { id: 3,  name: "Switzerland", flag: "🇨🇭", story: "Train diye Italy hoye Switzerland jawar kotha. Tai Italy list a add kori nai. Add kore dibo naki?", reel: ["https://www.instagram.com/reel/DTvE9Y9EcRH/?knvt=OXN2bDVhcDZ5bnBn", "https://www.instagram.com/reel/DOqChcdDM-r/?evlk=MXQ2ODF1d3d6cG1jdA=="] },
-            { id: 4,  name: "Norway",      flag: "🇳🇴", story: "", reel: "" },
+            { id: 1,  name: "Maldives",    flag: "🇲🇻", story: "Business deyar por 1st international trip Maldives a hobe!", reel: ["https://www.instagram.com/reel/DaVYP7eIKWA/?fqnt=Z3lsamRla2xlZ2p1", "https://www.instagram.com/reel/DTNHEGxEdkF/?dmpr=aWpid2R5YjY4eWQ3"] },
+            { id: 2,  name: "UAE",         flag: "🇦🇪", story: "Tomar kidney sell kore na Dubai jawar kotha? Abu Dhabir Yas Island eo jete hobe kintu!", reel: "https://www.instagram.com/reel/DHIl7RbyQGA/?cnvx=d2NuMWJqdnE3ODBr" },
+            { id: 3,  name: "Switzerland", flag: "🇨🇭", story: "Train diye Italy hoye Switzerland jawar kotha. Tai Italy list a add kori nai. Add kore dibo naki?", reel: ["https://www.instagram.com/reel/DTvE9Y9EcRH/?knvt=OXN2bDVhcDZ5bnBn", "https://www.instagram.com/reel/DOqChcdDM-r/?evlk=MXQ2ODF1d3d6cG1jdA==", "https://www.instagram.com/reel/DKSC205oO_b/?dmpr=MTdrdTg2N3gwMTE2dg=="] },
+            { id: 4,  name: "Norway",      flag: "🇳🇴", story: "Norway na Finland kothay niye jaba bolo. Ami obossho 2 jayga tei jete raji. Tumi to bolsoi dorkar hole kidney charao aro kichu sell korba!! Tumi jodio Aurora bhoy pao bolsila. But ektu bhoy paile problem nai..", reel: ["https://www.instagram.com/reel/DUijRSwEYWH/?lqvp=MXViamJkMmQycjNmNg==", "https://www.instagram.com/reel/DPkCGAJDECS/?knvt=MXR2eG90a3pmY3JqZA=="] },
             { id: 5,  name: "Canada",      flag: "🇨🇦", story: "", reel: "" },
             { id: 6,  name: "London",      flag: "🇬🇧", story: "", reel: "" },
-            { id: 7,  name: "Japan",       flag: "🇯🇵", story: "", reel: "" },
+            { id: 7,  name: "Japan",       flag: "🇯🇵", story: "Japan er reel er shesh nai bro! Ailshami lagtese akhn add korte. Emneo tumi to bole tarpor bhuleo jao!", reel: "" },
             { id: 8,  name: "China",       flag: "🇨🇳", story: "", reel: "" },
             { id: 9,  name: "Turkey",      flag: "🇹🇷", story: "", reel: "" },
-            { id: 10, name: "South Korea", flag: "🇰🇷", story: "", reel: "" },
-            { id: 11, name: "USA",         flag: "🇺🇸", story: "", reel: "" },
+            { id: 10, name: "South Korea", flag: "🇰🇷", story: "Bro!!! List e 10 number e chilo Korea! Amare niye jawar kotha chilo. Akhn ekla jaia boia aso!! Korea thika abr ship koira Japan o niya jaba bolsila! Huh!!", reel: "" },
+            { id: 11, name: "USA",         flag: "🇺🇸", story: "USA jawar shokh tomar e , amar oto shokh nai. Tao ami just dheng dheng korte parlei hoise.", reel: "" },
             { id: 12, name: "Vietnam",     flag: "🇻🇳", story: "", reel: "" },
             { id: 13, name: "Cambodia",    flag: "🇰🇭", story: "", reel: "" },
             { id: 14, name: "Singapore",   flag: "🇸🇬", story: "", reel: "" },
@@ -1221,7 +1223,7 @@
             { id: 21, name: "Africa",      flag: "🌍",  story: "", reel: "" },
             { id: 22, name: "Indonesia",   flag: "🇮🇩", story: "", reel: "" },
             { id: 23, name: "Paris",       flag: "🇫🇷", story: "", reel: "" },
-            { id: 24, name: "Slovenia",    flag: "🇸🇮", story: "", reel: "" },
+            { id: 24, name: "Slovenia",    flag: "🇸🇮", story: "Honestly I don't remember why I added this country to the list. Surely tumi-e bolsila, cz ami to er nam jani-e na! Eto beshi reel dei j Slovenia related kon reel disilam khuje pawao tough!", reel: "" },
             { id: 25, name: "Argentina",   flag: "🇦🇷", story: "", reel: "" },
             { id: 26, name: "Brazil",      flag: "🇧🇷", story: "", reel: "" },
             { id: 27, name: "Mongolia",    flag: "🇲🇳", secret: true,
