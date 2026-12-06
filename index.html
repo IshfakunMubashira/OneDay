@@ -631,6 +631,56 @@
             40% { transform:translateX(6px); } 60% { transform:translateX(-4px); } 80% { transform:translateX(4px); }
         }
         .tour-empty { text-align:center; padding:1.5rem; color:#7a4a2e; }
+
+        /* ── Hub tabs (countries / activities / letters) ── */
+        .hub-tabs {
+            display:flex; gap:.6rem; overflow-x:auto; padding:.6rem 0; margin-bottom:1.2rem;
+            position:sticky; top:0; z-index:20; background:rgba(255,250,245,.93); backdrop-filter:blur(6px);
+            border-bottom:1px solid #f5e2d2; scrollbar-width:none;
+        }
+        .hub-tabs::-webkit-scrollbar { display:none; }
+        .hub-tab {
+            flex:0 0 auto; background:#f6ede5; border:1px solid #f0d9c6; color:#7a4a2e; font:inherit; font-weight:600;
+            padding:10px 20px; border-radius:50px; cursor:pointer; transition:.2s; white-space:nowrap;
+        }
+        .hub-tab:hover { background:#f0d9c6; }
+        .hub-tab.active { background:#e7b99e; color:#2e2a28; border-color:#e7b99e; }
+        .hub-count {
+            display:inline-block; min-width:1.6em; padding:1px 7px; margin-left:4px; border-radius:50px;
+            background:rgba(255,255,255,.7); font-size:.8rem; text-align:center;
+        }
+        .hub-count:empty { display:none; }
+        .hub-new { background:#c45f32; color:#fff; }
+        .hub-panel[hidden] { display:none; }
+        .tour-chip.active { background:#e7b99e; border-color:#e7b99e; color:#2e2a28; }
+
+        /* activities */
+        .act-group { background:#fff8f2; border:1px solid #f5e2d2; border-radius:1.6rem; margin-bottom:.9rem; overflow:hidden; }
+        .act-group summary {
+            list-style:none; cursor:pointer; padding:1rem 1.3rem; display:flex; align-items:center; gap:12px;
+            font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:600; color:#5a3e2c;
+        }
+        .act-group summary::-webkit-details-marker { display:none; }
+        .act-group summary .act-tally { margin-left:auto; font-family:inherit; font-size:.85rem; color:#c28a64; font-weight:600; }
+        .act-items { list-style:none; padding:0 1.3rem 1.1rem; display:grid; gap:.5rem; }
+        .act-item { display:flex; align-items:flex-start; gap:12px; padding:.6rem .9rem; background:#fff; border-radius:1rem; border:1px solid #f5e2d2; }
+        .act-check { font-weight:700; color:#c28a64; }
+        .act-item.done { background:#f1f8ee; border-color:#cfe6c6; }
+        .act-item.done .act-check { color:#4f8a3c; }
+        .act-note { display:block; font-size:.9rem; color:#7a6252; margin-top:2px; }
+
+        /* letters */
+        .letter-card { background:#fff8f2; border:1px solid #f5e2d2; border-radius:1.6rem; margin-bottom:.9rem; overflow:hidden; }
+        .letter-head {
+            width:100%; display:flex; align-items:center; gap:14px; padding:1rem 1.3rem; background:none; border:none;
+            font:inherit; color:inherit; cursor:pointer; text-align:left;
+        }
+        .letter-icon { font-size:1.5rem; }
+        .letter-title { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:600; color:#5a3e2c; display:block; }
+        .letter-date { font-size:.85rem; color:#c28a64; }
+        .letter-flag { margin-left:auto; background:#c45f32; color:#fff; font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:50px; }
+        .letter-body { display:none; padding:0 1.5rem 1.4rem; white-space:pre-line; line-height:1.7; border-top:1px dashed #f0e0d0; margin:0 1.3rem; padding-top:1rem; }
+        .letter-card.open .letter-body { display:block; }
     </style>
 </head>
 <body>
@@ -857,26 +907,61 @@
         </div>
     </section>
 
-    <!-- ─── WORLD TOUR LIST ─── -->
+    <!-- ─── OUR LITTLE WORLD (tabs: countries, activities, letters) ─── -->
     <section id="worldTour">
         <div class="container">
-            <h2>🌍 Our World Tour List</h2>
-            <p style="margin-bottom: 1rem; font-size: 1.05rem;">
+            <h2>🧳 Our Little World</h2>
+            <p style="margin-bottom: 1.2rem; font-size: 1.05rem;">Places we'll go, things we'll try, and letters from me. Pick a tab. 👇</p>
+
+            <div class="hub-tabs" role="tablist" aria-label="Our lists">
+                <button class="hub-tab active" role="tab" id="tab-countries" aria-selected="true" aria-controls="panel-countries" data-tab="countries">🌍 Countries <span class="hub-count" id="countryBadge"></span></button>
+                <button class="hub-tab" role="tab" id="tab-activities" aria-selected="false" aria-controls="panel-activities" data-tab="activities" tabindex="-1">🎯 Activities <span class="hub-count" id="activityBadge"></span></button>
+                <button class="hub-tab" role="tab" id="tab-letters" aria-selected="false" aria-controls="panel-letters" data-tab="letters" tabindex="-1">💌 Letters <span class="hub-count hub-new" id="letterBadge" hidden></span></button>
+            </div>
+
+            <!-- Countries -->
+            <div class="hub-panel" role="tabpanel" id="panel-countries" aria-labelledby="tab-countries">
+                <p style="margin-bottom: 1rem; font-size: 1.05rem;">
                 IK you don't care. You probably would never open this link again, but I thought I should add the list to the website too. I snapped the list to you once and 
                 you ignored it! <br>
                 Anyways, we wrote this list together, one country at a time. Every place has a little story, a joke, or a reel behind it. Tap a country to open it. 🧳
             </p>
-            <div class="tour-tools">
-                <input type="search" id="tourSearch" placeholder="Search a country…" autocomplete="off" />
-                <button class="tour-chip" id="tourSort">Sort: our order</button>
-                <button class="tour-chip" id="tourRandom">🎲 Surprise me</button>
+                <div class="tour-tools">
+                    <input type="search" id="tourSearch" placeholder="Search a country…" autocomplete="off" />
+                    <button class="tour-chip" id="tourSort">Sort: our order</button>
+                    <button class="tour-chip" id="tourRandom">🎲 Surprise me</button>
+                </div>
+                <div class="tour-progress">
+                    <span id="tourCount">0 of 0 stories opened</span>
+                    <div class="tour-bar"><span id="tourBar"></span></div>
+                </div>
+                <ul class="tour-list" id="tourList"></ul>
+                <p class="tour-empty" id="tourEmpty" hidden>No country found. Maybe we haven't dreamed of it yet 😌</p>
             </div>
-            <div class="tour-progress">
-                <span id="tourCount">0 of 0 stories opened</span>
-                <div class="tour-bar"><span id="tourBar"></span></div>
+
+            <!-- Activities -->
+            <div class="hub-panel" role="tabpanel" id="panel-activities" aria-labelledby="tab-activities" hidden>
+                <p style="margin-bottom: 1rem; font-size: 1.05rem;">Everything we have to do together. A tick means we already did it. 🎉</p>
+                <div class="tour-tools">
+                    <input type="search" id="actSearch" placeholder="Search an activity…" autocomplete="off" />
+                    <button class="tour-chip active" data-filter="all">All</button>
+                    <button class="tour-chip" data-filter="todo">To do</button>
+                    <button class="tour-chip" data-filter="done">Done together</button>
+                </div>
+                <div class="tour-progress">
+                    <span id="actCount">0 of 0 done together</span>
+                    <div class="tour-bar"><span id="actBar"></span></div>
+                </div>
+                <div id="actList"></div>
+                <p class="tour-empty" id="actEmpty" hidden>Nothing here yet. Let's invent a new adventure 😌</p>
             </div>
-            <ul class="tour-list" id="tourList"></ul>
-            <p class="tour-empty" id="tourEmpty" hidden>No country found. Maybe we haven't dreamed of it yet 😌</p>
+
+            <!-- Letters -->
+            <div class="hub-panel" role="tabpanel" id="panel-letters" aria-labelledby="tab-letters" hidden>
+                <p style="margin-bottom: 1rem; font-size: 1.05rem;">Little letters, whenever I feel like writing. Newest first. 💌</p>
+                <div id="letterList"></div>
+                <p class="tour-empty" id="letterEmpty" hidden>The first letter is still being written… 💌</p>
+            </div>
         </div>
     </section>
 
@@ -1326,6 +1411,179 @@
         });
 
         renderTour();
+
+        // ── Tabs (Our Little World) ──
+        // CSE idea: a tiny STATE MACHINE. Exactly one tab is "active" at a time,
+        // and changing the state shows one panel and hides the others.
+        const hubTabs = [...document.querySelectorAll('.hub-tab')];
+        function showHubTab(name) {
+            hubTabs.forEach(t => {
+                const on = t.dataset.tab === name;
+                t.classList.toggle('active', on);
+                t.setAttribute('aria-selected', on);
+                t.tabIndex = on ? 0 : -1;
+                document.getElementById('panel-' + t.dataset.tab).hidden = !on;
+            });
+        }
+        hubTabs.forEach((t, i) => {
+            t.addEventListener('click', () => showHubTab(t.dataset.tab));
+            t.addEventListener('keydown', e => {      // arrow keys move between tabs
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                const next = hubTabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + hubTabs.length) % hubTabs.length];
+                next.focus(); showHubTab(next.dataset.tab);
+            });
+        });
+        document.getElementById('countryBadge').textContent = tourPlaces.length;
+
+        // ── Activities ──
+        // CSE idea: NESTED DATA (a tree). Each category holds an array of activities.
+        // To mark something as done, change  done: false  to  done: true  (and add a note if you like).
+        const tourActivities = [
+            { category: "Air & Height Thrills", emoji: "🪂", items: [
+                { name: "Skydiving", done: false, note: "" },
+                { name: "Bungee Jumping", done: false, note: "" },
+                { name: "Paragliding", done: false, note: "" },
+                { name: "Zip-lining", done: false, note: "" },
+                { name: "Hot Air Ballooning", done: false, note: "" } ] },
+            { category: "Motorsport & Track Driving", emoji: "🏎️", items: [
+                { name: "Go-Karting", done: false, note: "" },
+                { name: "Bumper Cars", done: false, note: "" } ] },
+            { category: "Water & Underwater Adventures", emoji: "🤿", items: [
+                { name: "Scuba Diving", done: false, note: "" },
+                { name: "Parasailing", done: false, note: "" } ] },
+            { category: "Snow & Ice Sports", emoji: "⛷️", items: [
+                { name: "Skiing", done: false, note: "" } ] },
+            { category: "Trekking & Wilderness Exploration", emoji: "🥾", items: [
+                { name: "Trekking", done: false, note: "" } ] },
+            { category: "Camping & Overlanding", emoji: "🏕️", items: [
+                { name: "Tent Camping", done: false, note: "" },
+                { name: "Camper Van", done: false, note: "" } ] },
+            { category: "Snow Play & Winter Fun", emoji: "⛄", items: [
+                { name: "Snowball Fights", done: false, note: "" },
+                { name: "Building Snowmen / Snow Forts", done: false, note: "" } ] },
+            { category: "Casual Group & Outdoor Games", emoji: "🔥", items: [
+                { name: "Bonfire & BBQ Nights", done: false, note: "" },
+                { name: "Archery", done: false, note: "" },
+                { name: "Zorbing", done: false, note: "" } ] },
+            { category: "Snow Shelters & Unique Overnight Stays", emoji: "🛖", items: [
+                { name: "Living Inside an Igloo", done: false, note: "" },
+                { name: "Treehouse Stays", done: false, note: "" } ] },
+            { category: "Arctic & Cold-Weather Experiences", emoji: "🌌", items: [
+                { name: "Northern Lights (Aurora Borealis) Chasing", done: false, note: "" } ] }
+        ];
+
+        let actFilter = 'all';
+        const actSearchEl = document.getElementById('actSearch');
+
+        function renderActivities() {
+            const q = actSearchEl.value.trim().toLowerCase();
+
+            // flatMap() flattens the tree into one list; filter() + length count the totals.
+            const everything = tourActivities.flatMap(g => g.items);
+            const doneTotal = everything.filter(it => it.done).length;
+            document.getElementById('actCount').textContent = `${doneTotal} of ${everything.length} done together`;
+            document.getElementById('actBar').style.width = (doneTotal / everything.length * 100) + '%';
+            document.getElementById('activityBadge').textContent = everything.length;
+
+            // Search + filter inside every category, then drop categories that end up empty.
+            const groups = tourActivities
+                .map(g => ({ ...g, items: g.items.filter(it =>
+                    it.name.toLowerCase().includes(q) &&
+                    (actFilter === 'all' || (actFilter === 'done') === it.done)) }))
+                .filter(g => g.items.length > 0);
+
+            document.getElementById('actList').innerHTML = groups.map(g => {
+                const gDone = tourActivities.find(x => x.category === g.category).items.filter(it => it.done).length;
+                const gAll = tourActivities.find(x => x.category === g.category).items.length;
+                return `<details class="act-group" open>
+                    <summary><span>${g.emoji}</span><span>${tourEscape(g.category)}</span><span class="act-tally">${gDone}/${gAll}</span></summary>
+                    <ul class="act-items">${g.items.map(it => `
+                        <li class="act-item ${it.done ? 'done' : ''}">
+                            <span class="act-check">${it.done ? '✓' : '○'}</span>
+                            <span>${tourEscape(it.name)}${it.note ? `<span class="act-note">${tourEscape(it.note)}</span>` : ''}</span>
+                        </li>`).join('')}
+                    </ul></details>`;
+            }).join('');
+            document.getElementById('actEmpty').hidden = groups.length > 0;
+        }
+        actSearchEl.addEventListener('input', renderActivities);
+        document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
+            actFilter = btn.dataset.filter;
+            document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+            renderActivities();
+        }));
+        renderActivities();
+
+        // ── Letters ──
+        // To add a letter, add one object at the TOP or BOTTOM of this array. Order doesn't matter,
+        // the page sorts them newest first. Use  date: "YYYY-MM-DD".  Backticks ` ` let you write
+        // many lines; blank lines stay blank.
+        const tourLetters = [
+            // {
+            //     date: "2026-12-07",
+            //     title: "A small hello",
+            //     body: `Dear Galib,
+            //
+            //     Write your letter here...
+            //
+            //     Yours, ...`
+            // },
+        ];
+
+        // localStorage remembers (in HIS browser) which letters he has already opened.
+        // It is wrapped in try/catch because some browsers block storage.
+        const letterKey = l => l.date + '|' + l.title;
+        let readLetters = new Set();
+        try { readLetters = new Set(JSON.parse(localStorage.getItem('readLetters') || '[]')); } catch (e) {}
+        function saveReadLetters() {
+            try { localStorage.setItem('readLetters', JSON.stringify([...readLetters])); } catch (e) {}
+        }
+
+        function renderLetters() {
+            // ISO dates ("2026-12-07") sort correctly as plain strings, so no Date maths is needed to sort.
+            const sorted = [...tourLetters].sort((a, b) => b.date.localeCompare(a.date));
+            const dayMs = 24 * 60 * 60 * 1000;
+
+            document.getElementById('letterList').innerHTML = sorted.map(l => {
+                const key = letterKey(l);
+                const d = new Date(l.date + 'T00:00:00');
+                const isNew = (Date.now() - d.getTime()) < 14 * dayMs;      // timestamps are just numbers
+                const unread = !readLetters.has(key);
+                return `<div class="letter-card" data-key="${tourEscape(key)}">
+                    <button class="letter-head" aria-expanded="false">
+                        <span class="letter-icon">${unread ? '💌' : '📖'}</span>
+                        <span><span class="letter-title">${tourEscape(l.title)}</span>
+                        <span class="letter-date">${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span></span>
+                        ${unread ? `<span class="letter-flag">${isNew ? 'New' : 'Unread'}</span>` : ''}
+                    </button>
+                    <div class="letter-body">${tourEscape(l.body.replace(/^[ \t]+/gm, '').trim())}</div>
+                </div>`;
+            }).join('');
+
+            const badge = document.getElementById('letterBadge');
+            const unreadCount = tourLetters.filter(l => !readLetters.has(letterKey(l))).length;
+            badge.textContent = unreadCount || '';
+            badge.hidden = unreadCount === 0;
+            document.getElementById('letterEmpty').hidden = tourLetters.length > 0;
+        }
+
+        // Event delegation again: one listener for every letter.
+        document.getElementById('letterList').addEventListener('click', e => {
+            const card = e.target.closest('.letter-card');
+            if (!card) return;
+            const open = card.classList.toggle('open');
+            card.querySelector('.letter-head').setAttribute('aria-expanded', open);
+            if (open && !readLetters.has(card.dataset.key)) {
+                readLetters.add(card.dataset.key);
+                saveReadLetters();
+                card.querySelector('.letter-icon').textContent = '📖';
+                const flag = card.querySelector('.letter-flag'); if (flag) flag.remove();
+                const left = tourLetters.filter(l => !readLetters.has(letterKey(l))).length;
+                const badge = document.getElementById('letterBadge');
+                badge.textContent = left || ''; badge.hidden = left === 0;
+            }
+        });
+        renderLetters();
 
         // ── Music Player ──
         const audio = new Audio('./audio/Ed Sheeran - Photograph (Lyrics) - 7clouds.mp3');
